@@ -17,7 +17,7 @@ in
       automount = true;
       notify = true;
 
-      # optional but nice for Hyprpanel / tray support
+      # optional but nice for Wayle / tray support
       tray = "auto";
     };
   };

@@ -25,46 +25,21 @@ in
     wayland.windowManager.hyprland = {
       enable = true;
 
-      configType = "hyprlang";
+      # Hyprland >= 0.55 : config en Lua (hyprlang est déprécié, supprimé en 0.57)
+      configType = "lua";
 
-      settings = {
-        exec-once = [
-          "hypridle"
-          "hyprpaper"
-        ];
+      # Hyprland est déjà installé par le module NixOS (programs.hyprland dans
+      # system/configuration.nix). Ne pas en installer une 2e copie via
+      # home-manager : le home-manager standalone peut rester sur une ancienne
+      # génération (donc un ancien Hyprland + ancien mesa) pendant que le
+      # système a changé de mesa, et `Hyprland` dans le PATH utilisateur
+      # masque alors celui du système -> "Couldn't open a GBM device".
+      package = null;
+      portalPackage = null;
 
-        env = [
-          "QT_QPA_PLATFORMTHEME,qt6ct"
-          "XDG_CURRENT_DESKTOP,Hyprland"
-          "XDG_SESSION_DESKTOP,hyprland"
-          "ELECTRON_OZONE_PLATFORM_HINT,auto"
-          "MOZ_ENABLE_WAYLAND,1"
-          "GDK_BACKEND,wayland"
-        ];
-
-        dwindle = {
-          # pseudotile = true;
-          preserve_split = true;
-        };
-
-        master = {
-          new_on_top = true;
-        };
-
-        gestures = {
-          gesture = "3, horizontal, workspace";
-        };
-
-        misc = {
-          force_default_wallpaper = -1;
-        };
-
-        ecosystem = {
-          no_update_news = true;
-        };
-
-        # windowrulev2 = "suppressevent maximize, class:.*";
-      };
+      # Réglages généraux : ./hyprland.lua. Le reste est réparti dans config/*.lua
+      # et devices/*.lua, ajoutés à `extraConfig` par chaque module.
+      extraConfig = builtins.readFile ./hyprland.lua;
     };
   };
 }

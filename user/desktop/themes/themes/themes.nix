@@ -18,6 +18,7 @@ in
       ];
 
       pointerCursor = {
+        enable = true; # requis explicitement depuis home-manager 26.11
         gtk.enable = lib.mkForce true;
         x11.enable = lib.mkForce true;
         name = lib.mkForce "Nordzy-cursors";

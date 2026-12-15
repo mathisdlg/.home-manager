@@ -30,7 +30,7 @@ let
   home = config.home.homeDirectory;
 
   waybar_enabled = config.services.desktop.components.bar.waybar.enable or false;
-  hyprpanel_enabled = config.services.desktop.components.bar.hyprpanel.enable or false;
+  wayle_enabled = config.services.desktop.components.bar.wayle.enable or false;
   wofi_enabled = config.services.desktop.components.launcher.wofi.enable or false;
   wlogout_enabled = config.services.desktop.components.session.wlogout.enable or false;
   dunst_enabled = config.services.desktop.components.notifications.dunst.enable or false;
@@ -252,13 +252,11 @@ in
           fi
         ''}
 
-        # Hyprland borders — live, no restart needed.
+        # Hyprland borders — live, no restart needed (Lua : `hyprctl eval`, `hyprctl keyword` n'existe plus).
         if [ "$MODE" = "DAY" ]; then
-          ${hyprctl_bin} keyword general:col.active_border "rgba(2a9df4ee) rgba(6db56aff) 45deg"
-          ${hyprctl_bin} keyword general:col.inactive_border "rgba(c9c9c9aa)"
+          ${hyprctl_bin} eval 'hl.config({ general = { col = { active_border = { colors = { "rgba(2a9df4ee)", "rgba(6db56aff)" }, angle = 45 }, inactive_border = "rgba(c9c9c9aa)" } } })'
         else
-          ${hyprctl_bin} keyword general:col.active_border "rgba(33ccffee) rgba(aae5a4ff) 45deg"
-          ${hyprctl_bin} keyword general:col.inactive_border "rgba(595959aa)"
+          ${hyprctl_bin} eval 'hl.config({ general = { col = { active_border = { colors = { "rgba(33ccffee)", "rgba(aae5a4ff)" }, angle = 45 }, inactive_border = "rgba(595959aa)" } } })'
         fi
 
         ${optionalString waybar_enabled ''
@@ -266,13 +264,12 @@ in
           ${systemctl_bin} --user try-restart waybar.service 2>/dev/null || true
         ''}
 
-        ${optionalString hyprpanel_enabled ''
-          # Best-effort: hyprpanel's own accent/colours are baked in at build
-          # time by home-manager, so this doesn't repaint it — it rides along
-          # on the GTK color-scheme change above, which covers it partially
-          # since it's GTK-based under the hood. Flagging this as the one
-          # weak link in the chain; a proper fix needs hyprpanel's own
-          # runtime theme-reload mechanism, which wasn't confirmed.
+        ${optionalString wayle_enabled ''
+          # Best-effort: la palette de Wayle est fixée par services.wayle.settings
+          # (styling.palette) au build ; ceci ne la repeint pas. Wayle suit en partie
+          # le color-scheme GTK écrit plus haut. Un vrai basculement jour/nuit
+          # demanderait une commande de rechargement de thème propre à Wayle,
+          # que je n'ai pas pu confirmer.
           true
         ''}
 

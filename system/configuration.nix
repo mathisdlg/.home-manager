@@ -75,7 +75,9 @@
         support32Bit = lib.mkForce false; # fix openblas build issue
       };
       pulse.enable = true;
-      jack.enable = true;
+      # Déprécié (pollue LD_LIBRARY_PATH globalement). Pour une appli qui a
+      # besoin de JACK : `pw-jack <appli>` (paquet pipewire.jack).
+      jack.enable = false;
       wireplumber.enable = true; # explicit, though this is nixpkgs' own default when pipewire is on
     };
 

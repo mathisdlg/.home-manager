@@ -13,7 +13,7 @@ in
     services.xserver.videoDrivers = [ "nvidia" ];
 
     hardware = {
-      opengl = {
+      graphics = {
         enable = true;
       };
       nvidia = {

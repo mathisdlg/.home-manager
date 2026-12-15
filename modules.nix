@@ -252,10 +252,10 @@ in
   # ---------------------------------------------------------------------
   component = {
     bar = {
-      default = "hyprpanel";
+      default = "wayle";
 
       waybar.enable = false;
-      hyprpanel.enable = true;
+      wayle.enable = true;
     };
 
     session = {
