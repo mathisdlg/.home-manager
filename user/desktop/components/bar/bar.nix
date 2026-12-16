@@ -1,4 +1,4 @@
-# waybar and hyprpanel are two competing status bars — until this file
+# waybar and wayle are two competing status bars — until this file
 # existed, both had independent .enable toggles with nothing stopping them
 # from both being on at once. Same pattern as browser.nix/files.nix/
 # notes.nix/photos.nix/system_monitor.nix: one `default`, forces the
@@ -16,9 +16,9 @@ in
   options.services.desktop.components.bar.default = mkOption {
     type = types.enum [
       "waybar"
-      "hyprpanel"
+      "wayle"
     ];
-    default = "hyprpanel"; # matches whichever of the two below is enabled today
+    default = "wayle"; # matches whichever of the two below is enabled today
     description = ''
       Which status bar to run. Forces services.desktop.components.bar.<name>.enable
       on for whichever bar is named here, regardless of what that option is
@@ -33,6 +33,6 @@ in
     # attribute name that's merged back into the same services.component.bar
     # tree cfg.default comes from causes infinite recursion).
     services.desktop.components.bar.waybar.enable = mkIf (cfg.default == "waybar") (mkForce true);
-    services.desktop.components.bar.hyprpanel.enable = mkIf (cfg.default == "hyprpanel") (mkForce true);
+    services.desktop.components.bar.wayle.enable = mkIf (cfg.default == "wayle") (mkForce true);
   };
 }

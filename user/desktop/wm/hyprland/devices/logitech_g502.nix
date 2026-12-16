@@ -1,18 +1,5 @@
+{ ... }:
 {
-  config,
-  pkgs,
-  lib,
-  ...
-}: {
-  config = {
-    wayland.windowManager.hyprland = {
-      settings = {
-        device = {
-            name="logitech-g502-hero-se";
-            sensitivity=-0.55;
-            accel_profile="flat";
-        };
-      };
-    };
-  };
+  # Hyprland ≥ 0.55 : configuration en Lua, voir ./logitech_g502.lua
+  config.wayland.windowManager.hyprland.extraConfig = builtins.readFile ./logitech_g502.lua;
 }

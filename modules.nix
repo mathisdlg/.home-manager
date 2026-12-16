@@ -84,9 +84,9 @@ in
           extraSettings."ui_last/theme" = "darktable-icons-grey";
           opencl.mode = "rusticl";
           importPlaces = [
-            "${globals.homeDirectory}/Data/Photo"
-            "${globals.homeDirectory}/Data/Photo/Conv"
-            "${globals.homeDirectory}/Data/Photo/Working"
+            "${globals.homeDirectory}/Opencloud/Personnel/Photo"
+            "${globals.homeDirectory}/Opencloud/Personnel/Photo/Conv"
+            "${globals.homeDirectory}/Opencloud/Personnel/Photo/Working"
           ];
         };
         gimp.enable = true;
@@ -254,10 +254,10 @@ in
   # ---------------------------------------------------------------------
   component = {
     bar = {
-      default = "hyprpanel";
+      default = "wayle";
 
       waybar.enable = false;
-      hyprpanel.enable = true;
+      wayle.enable = true;
     };
 
     session = {
