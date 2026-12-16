@@ -8,8 +8,8 @@
     wayland.windowManager.hyprland = {
       settings = {
         monitor = [
-          "HDMI-A-1, 1920x1080@60, 2560x360, 1"
           "DP-3, 2560x1440@179.95, 0x0, 1"
+          "HDMI-A-1, 1920x1080@60, -1920x360, 1"
         ];
       };
     };
