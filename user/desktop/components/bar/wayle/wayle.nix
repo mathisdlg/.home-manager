@@ -47,7 +47,6 @@ in
               ];
               center = [ "media" ];
               right = [
-                "battery"
                 "volume"
                 "network"
                 "bluetooth"
@@ -69,7 +68,7 @@ in
         };
 
         modules.clock = {
-          format = "%H:%M:%S"; # 24 h avec secondes, comme l'ancien réglage HyprPanel
+          format = "%a %d %b %H:%M:%S"; # 24 h avec secondes, comme l'ancien réglage HyprPanel
         };
       };
     };
