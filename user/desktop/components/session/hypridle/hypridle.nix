@@ -22,7 +22,7 @@ in
       ];
     };
 
-    services.hypridle.enable = true;
+    # Pas de services.hypridle.enable : hypridle est lancé par Hyprland (hyprland.lua).
 
     # Inhibition automatique de la mise en veille (hypridle respecte ces règles,
     # ainsi que les inhibitions Wayland/DBus envoyées par Firefox, mpv, etc.).

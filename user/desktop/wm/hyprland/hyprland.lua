@@ -11,6 +11,8 @@ hl.env("GDK_BACKEND", "wayland")
 
 -- Autostart (ex `exec-once`) : exécuté une seule fois au démarrage de la session
 hl.on("hyprland.start", function()
+  -- hypridle est lancé ici UNIQUEMENT (le service systemd home-manager est désactivé :
+  -- deux instances en parallèle se disputaient le verrouillage et l'extinction d'écran).
   hl.exec_cmd("hypridle")
   hl.exec_cmd("hyprpaper")
 end)
