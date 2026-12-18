@@ -11,7 +11,7 @@ for i = 11, 20 do
     hl.workspace_rule({
         workspace = tostring(i),
         monitor = "DP-3",
-        default = (i == 10),
+        default = (i == 11),
     })
 end
 
