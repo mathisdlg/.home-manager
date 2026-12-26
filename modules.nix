@@ -84,9 +84,9 @@ in
           extraSettings."ui_last/theme" = "darktable-icons-grey";
           opencl.mode = "rusticl";
           importPlaces = [
-            "${globals.homeDirectory}/Opencloud/Personnel/Photo"
-            "${globals.homeDirectory}/Opencloud/Personnel/Photo/Conv"
-            "${globals.homeDirectory}/Opencloud/Personnel/Photo/Working"
+            "${globals.homeDirectory}/OpenCloud/Personnel/Photo"
+            "${globals.homeDirectory}/OpenCloud/Personnel/Photo/Conv"
+            "${globals.homeDirectory}/OpenCloud/Personnel/Photo/Working"
           ];
         };
         gimp.enable = true;
