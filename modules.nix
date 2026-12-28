@@ -43,6 +43,15 @@
 #     and isn't nested under anything.
 { pkgs, globals }:
 let
+  # Certificats de CA à approuver sur la machine : ajoutés au magasin de confiance du
+  # système (system.certificates) ET à chaque navigateur activé
+  # (user.apps.browser.trustedCertificates). Ne mets ici que des certificats PUBLICS
+  # (.crt/.pem/.cer, PEM ou DER), jamais de clé privée (le build la refuse) ; les fichiers
+  # doivent être suivis par git. Chemins relatifs à ce fichier.
+  certificates = [
+    # ./certs/home-lan.crt
+  ];
+
   # Options communes à firefox et firefox_dev
   firefoxCommon = {
     languagePacks = [
@@ -96,6 +105,9 @@ in
       };
 
       browser = {
+        # Liste partagée (voir `certificates` en haut de ce fichier).
+        trustedCertificates = certificates;
+
         default = "firefox_dev";
 
         # Un seul des deux peut être activé : ils utilisent tous deux
@@ -288,6 +300,12 @@ in
   # system/ — every custom NixOS module under system/modules/.
   # ---------------------------------------------------------------------
   system = {
+    # Voir `certificates` en haut de ce fichier.
+    certificates = {
+      enable = true;
+      files = certificates;
+    };
+
     module.backup.btrbk = {
       enable = false;
 
