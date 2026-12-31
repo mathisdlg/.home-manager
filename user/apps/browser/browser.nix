@@ -43,6 +43,19 @@ in
     '';
   };
 
+  options.services.apps.browser.trustedCertificates = mkOption {
+    type = types.listOf types.path;
+    default = [ ];
+    example = literalExpression "[ ./certs/home-lan.crt ]";
+    description = ''
+      Certificats de CA (PEM/DER) à faire approuver par TOUS les navigateurs activés
+      ci-dessous (Firefox et Firefox Developer Edition pour l'instant). Chaque navigateur
+      garde son propre magasin de confiance : ce n'est pas le magasin du système, voir
+      services.certificates pour celui-ci. S'ajoute à la liste `trustedCertificates`
+      propre à chaque navigateur.
+    '';
+  };
+
   options.services.apps.browser.command = mkOption {
     type = types.str;
     readOnly = true;
@@ -72,6 +85,12 @@ in
     # definitions to resolve cfg.default. Infinite recursion. Each branch
     # below has a fixed, static attribute name, so there's nothing circular
     # left — only whether the branch is active depends on cfg.default.
+    # Certificats partagés : chaque module de navigateur ne les utilise que si lui-même est
+    # activé. Pour un nouveau navigateur, ajouter ici une ligne vers son option
+    # `trustedCertificates` (ou son équivalent).
+    services.apps.browser.firefox.trustedCertificates = cfg.trustedCertificates;
+    services.apps.browser.firefox_dev.trustedCertificates = cfg.trustedCertificates;
+
     services.apps.browser.firefox.enable = mkIf (cfg.default == "firefox") (mkForce true);
     services.apps.browser.firefox_dev.enable = mkIf (cfg.default == "firefox_dev") (mkForce true);
   };

@@ -11,8 +11,11 @@ hl.bind(mainMod .. " + RETURN", run(cmd.terminal))
 hl.bind("ALT + F4", hl.dsp.window.close())
 hl.bind(mainMod .. " + E", run(cmd.fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
--- Ex `bindr = SUPER, SUPER_L, exec, $menu` : lanceur ouvert au relâchement de Super seul
+-- Lanceur d'applications : appui seul sur la touche Windows/Super (relâchement).
+-- NB : sur Hyprland 0.55/0.56 un bind "release" sur SUPER_L peut aussi se déclencher après
+-- un combo (Super+Entrée...) ; corrigé dans Hyprland 0.57. Super+R sert de secours fiable.
 hl.bind(mainMod .. " + SUPER_L", run(cmd.menu), { release = true })
+hl.bind(mainMod .. " + R", run(cmd.menu))
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind("CTRL + SHIFT + Escape", run(cmd.systemMonitor))
 hl.bind(mainMod .. " + L", run(cmd.lock))
